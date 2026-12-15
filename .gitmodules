@@ -22,3 +22,6 @@
 [submodule "plugins/replay"]
 	path = plugins/replay
 	url = ../plugin-lua-replay.git
+[submodule "plugins/dailyme"]
+	path = plugins/dailyme
+	url = ../plugin-lua-dailyme.git

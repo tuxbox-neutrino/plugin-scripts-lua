@@ -44,6 +44,7 @@ kopieren oder um eines zu ändern.
 | `ard_mediathek` | ARD Mediathek | Zeigt die Mediathek der ARD | `ard-mediathek` |
 | `browser` | Browser | Startet den Webbrowser der Box oder eine seiner Web-Apps; nur für Images, die diesen Browser enthalten | `browser` |
 | [`clevertanken`](https://github.com/tuxbox-neutrino/plugin-lua-clevertanken) | Clever Tanken | Zeigt die aktuellen Kraftstoffpreise der Tankstellen rund um einen Ort in Deutschland | `clevertanken` |
+| [`dailyme`](https://github.com/tuxbox-neutrino/plugin-lua-dailyme) | dailyme TV | Spielt die Live-Sender von dailyme TV ab, nach Rubriken sortiert, mit dem Programm in der Infobar | `dailyme` |
 | `favorites2bin` | Favoriten sichern | Packt das Favoriten-Bouquet in ein `.bin`-Paket, eine Datei, die Neutrinos Software-Aktualisierung aus einem lokalen Verzeichnis installieren kann; die Image-Bauten installieren dieses Plugin nur auf Coolstream-Boxen | `favorites-to-bin` |
 | [`freeze`](https://github.com/tuxbox-neutrino/plugin-lua-freeze) | Bild einfrieren | Friert das Bild auf dem Bildschirm als Standbild ein, bis du es beendest | `freeze` |
 | `heizoelpreise` | Heizölpreise | Zeigt Heizölpreise | `heizoelpreise` |

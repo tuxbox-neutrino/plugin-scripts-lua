@@ -42,6 +42,7 @@ does, to copy one to a box by hand, or to change one.
 | `ard_mediathek` | ARD Mediathek | Shows the media library of the ARD | `ard-mediathek` |
 | `browser` | Browser | Starts the web browser of the box or one of its web apps; only for images that contain this browser | `browser` |
 | [`clevertanken`](https://github.com/tuxbox-neutrino/plugin-lua-clevertanken) | Clever Tanken | Shows the current fuel prices of the filling stations around a place in Germany | `clevertanken` |
+| [`dailyme`](https://github.com/tuxbox-neutrino/plugin-lua-dailyme) | dailyme TV | Plays the live channels of dailyme TV, sorted into groups, with the schedule on the infobar | `dailyme` |
 | `favorites2bin` | Save favorites | Packs the favourites bouquet into a `.bin` package, a file that Neutrino's software update can install from a local directory; the image builds install this plugin on Coolstream boxes only | `favorites-to-bin` |
 | [`freeze`](https://github.com/tuxbox-neutrino/plugin-lua-freeze) | Freeze Screen | Freezes the picture on the screen as a still until you end it | `freeze` |
 | `heizoelpreise` | Heizölpreise | Shows heating oil prices | `heizoelpreise` |
