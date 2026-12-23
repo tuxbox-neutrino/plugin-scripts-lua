@@ -501,22 +501,9 @@ function download_stream(_id)
 		end
 		cf:close();
 	else
-		local nc = io.open(config_dir .. "/neutrino.conf", "r")
-		if nc then
-			for l in nc:lines() do
-				local key, val = l:match("^([^=#]+)=([^\n]*)")
-				if (key) then
-					if key == "network_nfs_recordingdir" then
-						if (val == nil) then
-							d_path ="/media/sda1/movies/";
-						else
-							d_path = val;
-						end
-					end
-				end
-			end
-			nc:close()
-		end
+		local nc = configfile.new();
+		nc:loadConfig(config_dir .. "/neutrino.conf");
+		d_path = nc:getString("network_nfs_recordingdir", "/media/sda1/movies/");
 	end
 
 	local movie_file = "'" .. d_path .. "/" .. conv_utf8(movies[index].title) .. ".mp4'" ;
