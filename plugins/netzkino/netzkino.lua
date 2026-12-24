@@ -9,6 +9,8 @@
 	Copyright (c) 2014 micha_bbg, svenhoefer, bazi98 an many other db2w-user
 	with hints and codesniplets for db2w-Edition
 
+	Copyright (C) 2026 Tuxbox-Project (fixes)
+
 	Permission is hereby granted, free of charge, to any person obtaining a copy
 	of this software and associated documentation files (the "Software"), to deal
 	in the Software without restriction, including without limitation the rights
@@ -488,11 +490,29 @@ function stream_movie(_id)
 	video:PlayFile(conv_utf8(movies[index].title), "https://pmd.netzkino-seite.netzkino.de/" .. stream_name ..".mp4");
 end
 
+-- wraps a value so that the shell reads it as exactly one word
+function shell_quote(s)
+	return "'" .. s:gsub("'", "'\\''") .. "'"
+end
+
+-- a title as the name of a file: a slash would name a directory
+function title_to_filename(title)
+	return (title:gsub("/", "-"):gsub("%c", " "))
+end
+
+-- percent-encodes the path of a film; the slashes between its parts stay
+function encode_path(path)
+	return (path:gsub("[^A-Za-z0-9%-%._~/]", function(c)
+		return string.format("%%%02X", c:byte())
+	end))
+end
+
 --Stream downloaden
 function download_stream(_id)
 
 	local index = tonumber(_id);
-	local stream_name = conv_utf8(movies[index].stream);
+	local title = conv_utf8(movies[index].title);
+	local url = "https://pmd.netzkino-seite.netzkino.de/" .. encode_path(conv_utf8(movies[index].stream)) .. ".mp4";
 
 	local cf = io.open(config_file, "r")
 	if cf then
@@ -506,19 +526,19 @@ function download_stream(_id)
 		d_path = nc:getString("network_nfs_recordingdir", "/media/sda1/movies/");
 	end
 
-	local movie_file = "'" .. d_path .. "/" .. conv_utf8(movies[index].title) .. ".mp4'" ;
+	local movie_file = d_path .. "/" .. title_to_filename(title) .. ".mp4";
 
-	local h = hintbox.new{caption=caption, text="Download: "..conv_utf8(movies[index].title).."", icon=netzkino_png}
+	local h = hintbox.new{caption=caption, text="Download: " .. title, icon=netzkino_png}
 	h:paint()
 	local i = 0
 	repeat
 		i = i + 1
 		msg, data = n:GetInput(500)
 	until msg == RC.ok or msg == RC.home or i == 4 -- 2 seconds
-	print("downloading " .. movie_file .. " https://pmd.netzkino-seite.netzkino.de/" .. stream_name .. ".mp4")
-	local a,b,c = os.execute("curl -C - -o " .. movie_file .. " https://pmd.netzkino-seite.netzkino.de/" .. stream_name .. ".mp4 &")
+	print("downloading " .. movie_file .. " " .. url)
+	local a,b,c = os.execute("curl -C - -o " .. shell_quote(movie_file) .. " " .. shell_quote(url) .. " &")
 	if (c == 1) then
-                print("Error while downloading https://pmd.netzkino-seite.netzkino.de/" .. stream_name .. ".mp4")
+                print("Error while downloading " .. url)
 	end
 	h:hide()
 
