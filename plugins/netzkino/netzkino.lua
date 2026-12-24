@@ -507,6 +507,26 @@ function encode_path(path)
 	end))
 end
 
+-- the shell command that shows a text on the TV through the web server of the
+-- box; a proxy from the environment must not take the request
+function popup_command(text)
+	local wc = configfile.new();
+	wc:loadConfig(config_dir .. "/nhttpd.conf");
+	local url = string.format("http://127.0.0.1:%d/control/message?popup=%s",
+		wc:getInt32("WebsiteMain.port", 80), Curl:encodeUri(text));
+	return "curl -s -m 10 --noproxy '*' -o /dev/null " .. shell_quote(url);
+end
+
+-- an error page of the server starts with "<", a film never does
+function is_error_page(file)
+	local f = io.open(file, "rb")
+	local first = f and f:read(1)
+	if f then
+		f:close()
+	end
+	return first == "<"
+end
+
 --Stream downloaden
 function download_stream(_id)
 
@@ -528,6 +548,12 @@ function download_stream(_id)
 
 	local movie_file = d_path .. "/" .. title_to_filename(title) .. ".mp4";
 
+	-- curl would take an error page saved under this name for the start of the
+	-- film and append the rest
+	if is_error_page(movie_file) then
+		os.remove(movie_file)
+	end
+
 	local h = hintbox.new{caption=caption, text="Download: " .. title, icon=netzkino_png}
 	h:paint()
 	local i = 0
@@ -536,10 +562,14 @@ function download_stream(_id)
 		msg, data = n:GetInput(500)
 	until msg == RC.ok or msg == RC.home or i == 4 -- 2 seconds
 	print("downloading " .. movie_file .. " " .. url)
-	local a,b,c = os.execute("curl -C - -o " .. shell_quote(movie_file) .. " " .. shell_quote(url) .. " &")
-	if (c == 1) then
-                print("Error while downloading " .. url)
-	end
+	-- The shell reports a failure: curl runs on in the background, and its
+	-- result comes long after this call has returned. Without --fail curl
+	-- would save the error page of the server as the film. The server answers
+	-- 416 when the file is complete already, which some versions of curl take
+	-- for a failure.
+	os.execute("{ code=$(curl --fail -L --proto-redir =https -C - -w '%{http_code}' -o " .. shell_quote(movie_file) .. " " .. shell_quote(url) ..
+		') || [ "$code" = 416 ] || { echo ' .. shell_quote("Error while downloading " .. url) .. "; " ..
+		popup_command("Download fehlgeschlagen: " .. title) .. "; }; } &")
 	h:hide()
 
 end
