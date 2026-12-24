@@ -415,6 +415,10 @@ auf:
 
    Ein Rezept ohne `SRC_NAME` nutzt seinen eigenen Namen.
 
+   Die Build-Umgebung bindet `meta-neutrino` als Submodul mit festem
+   Commit ein. Stelle sie auf den Commit mit dem geänderten Rezept um
+   und warte, bis die Pakete für die Boxen damit gebaut sind.
+
 3. Ersetze das Verzeichnis hier durch den Verweis auf das neue
    Repository:
 
@@ -428,9 +432,11 @@ auf:
    Der letzte Befehl gibt eine Zeile aus, die mit `160000 commit`
    beginnt: Das Verzeichnis ist jetzt ein Submodul.
 
-Ein Rezept, das noch `plugins/<name>` aus diesem Repository liest,
-findet nichts mehr, sobald das Verzeichnis ein Submodul ist. Deshalb
-kommt Schritt 2 vor Schritt 3.
+Das Warten ist wichtig. Ist das Verzeichnis hier erst ein Submodul,
+findet ein Rezept, das noch `plugins/<name>` aus diesem Repository
+liest, dort nichts mehr. Der Bau bricht nicht ab: Er erzeugt ein neueres
+Paket ohne das Plugin, und eine Box, die dieses Update installiert,
+verliert das Plugin.
 
 ## Lizenz
 

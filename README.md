@@ -398,6 +398,10 @@ Keep this order, because each step relies on the one before it:
 
    A recipe without `SRC_NAME` uses its own name.
 
+   The build environment holds `meta-neutrino` as a submodule at a fixed
+   commit. Move it to the commit with the changed recipe, and wait until
+   the packages for the boxes have been built with it.
+
 3. Replace the directory here by the link to the new repository:
 
    ```bash
@@ -410,9 +414,10 @@ Keep this order, because each step relies on the one before it:
    The last command prints a line that starts with `160000 commit`: the
    directory is a submodule now.
 
-A recipe that still reads `plugins/<name>` from this repository finds
-nothing once the directory is a submodule. Step 2 therefore comes before
-step 3.
+The wait matters. Once the directory here is a submodule, a recipe that
+still reads `plugins/<name>` from this repository finds nothing there.
+The build does not stop: it makes a newer package without the plugin,
+and a box that installs this update loses the plugin.
 
 ## License
 
