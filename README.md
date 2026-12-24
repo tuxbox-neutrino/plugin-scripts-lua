@@ -48,7 +48,7 @@ does, to copy one to a box by hand, or to change one.
 | `heizoelpreise` | Heizölpreise | Shows heating oil prices | `heizoelpreise` |
 | [`logoupdater`](https://github.com/tuxbox-neutrino/plugin-lua-logoupdater) | Logo Updater | Downloads and installs channel logos | `logoupdater` |
 | `mtv` | MTV | Plays music videos from MTV.de | `mtv` |
-| `netzkino` | Netzkino HD | Plays the free films of Netzkino | `netzkino` |
+| [`netzkino`](https://github.com/tuxbox-neutrino/plugin-lua-netzkino) | Netzkino HD | Plays the free films of Netzkino | `netzkino` |
 | [`neutrino-mediathek`](https://github.com/tuxbox-neutrino/plugin-lua-neutrino-mediathek) | Neutrino Mediathek | Searches and plays media library content through the project's Mediathek service | `mediathek` |
 | `rcu_switcher` | RC Switcher | Chooses which remote control model the box obeys | `rcu-switcher` |
 | [`replay`](https://github.com/tuxbox-neutrino/plugin-lua-replay) | Replay | Plays the programme of the channel you are watching again from its start, from the broadcaster's internet stream | `replay` |
@@ -441,7 +441,7 @@ The notices name these licenses:
 | GNU General Public License, version 2 or later | `2webTVxml`, `LocalTV`, `ard_mediathek`, `heizoelpreise`, `mtv`, `rcu_switcher`, `rss`; `n_gui.lua` and `n_helpers.lua` in `share/` |
 | GNU General Public License, version 2 | `xupnpd_neutrino.lua` |
 | Two-clause BSD license with a closing sentence on views and conclusions | `browser`, `stb_backup`, `stb_flash`, `stb_local-flash`, `stb_log`, `stb_move`, `stb_plugins`, `stb_restore`, `stb_shell` |
-| MIT license | `netzkino`; `feedparser/url.lua` in `share/` |
+| MIT license | `feedparser/url.lua` in `share/` |
 | WTFPL, version 2 | `favorites2bin`, `zdfhbbtv` |
 | BSD license, as `feedparser/XMLElement.lua` names it | the `feedparser` module in `share/` |
 | Creative Commons Attribution 3.0 | `json.lua` in `share/` |

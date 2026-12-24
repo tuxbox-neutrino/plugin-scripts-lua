@@ -25,3 +25,6 @@
 [submodule "plugins/dailyme"]
 	path = plugins/dailyme
 	url = ../plugin-lua-dailyme.git
+[submodule "plugins/netzkino"]
+	path = plugins/netzkino
+	url = ../plugin-lua-netzkino.git
