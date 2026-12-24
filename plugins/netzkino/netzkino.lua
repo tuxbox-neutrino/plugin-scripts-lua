@@ -55,6 +55,20 @@ function getdata(Url,outputfile,Postfields,pass_headers,httpheaders)
 	end
 end
 
+-- the answer of the server as a table; nil when none came or when it holds no
+-- list of that name, an error page for example
+function get_list(url, name)
+	local s = getdata(url);
+	if s == nil then
+		return nil
+	end
+	local ok, t = pcall(json.decode, json, s);
+	if ok and type(t) == "table" and type(t[name]) == "table" then
+		return t
+	end
+	return nil
+end
+
 --Objekte
 function script_path()
 	local str = debug.getinfo(2, "S").source:sub(2)
@@ -141,18 +155,15 @@ end
 
 --Kategorien anzeigen
 function get_categories()
-	local fname = "/tmp/netzkino_categories.txt";
-
 	local h = hintbox.new{caption=caption, text="Kategorien werden geladen ...", icon=netzkino_png};
 	h:paint();
 
-	local s = getdata(base_url .. "index.json?d=www" );
+	local j_table = get_list(base_url .. "index.json?d=www", "categories");
 
-	if s == nil then
+	if j_table == nil then
 		h:hide();
-		error("Error opening file '" .. fname .. "'.")
+		messagebox.exec{title="Fehler", text="Die Kategorien konnten nicht geladen werden.\nBitte die Internetverbindung prüfen.", icon="error", timeout=5, buttons={"ok"}}
 	else
-		local j_table = json:decode(s)
 		local j_categories = j_table.categories
 		local j = 1;
 		for i = 1, #j_categories do
@@ -213,7 +224,6 @@ end
 
 -- Filme zur Kategorie laden (variabel Pro Seite)
 function get_movies(_id)
-	local fname = "/tmp/netzkino_movies.txt";
 	local index = tonumber(_id);
 	local page_nr = tonumber(page);
 	movies = {};
@@ -229,13 +239,12 @@ function get_movies(_id)
 	local h = hintbox.new{caption=caption, text="Kategorie wird geladen ...", icon=netzkino_png};
 	h:paint();
 
-	local s = getdata(base_url .. "categories/" .. categories[index].category_id .. ".json?d=www" .. "&count=" .. items .. "d&page=" .. page_nr .. "&custom_fields=Streaming");
+	local j_table = get_list(base_url .. "categories/" .. categories[index].category_id .. ".json?d=www" .. "&count=" .. items .. "d&page=" .. page_nr .. "&custom_fields=Streaming", "posts");
 
-	if s == nil then
+	if j_table == nil then
 		h:hide();
-		error("Error opening file '" .. fname .. "'.")
+		messagebox.exec{title="Fehler", text="Die Filme konnten nicht geladen werden.\nBitte die Internetverbindung prüfen.", icon="error", timeout=5, buttons={"ok"}}
 	else
-		local j_table = json:decode(s)
 		max_page = tonumber(j_table.pages);
 		local posts = j_table.posts
 
