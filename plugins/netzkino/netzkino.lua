@@ -31,7 +31,7 @@
 
 caption = "Netzkino HD"
 local json = require "json"
-local base_url = "http://api.netzkino.de.simplecache.net/capi-2.0a/"
+local base_url = "https://api.netzkino.de.simplecache.net/capi-2.0a/"
 
 function getdata(Url,outputfile,Postfields,pass_headers,httpheaders)
 	if Url == nil then return nil end
