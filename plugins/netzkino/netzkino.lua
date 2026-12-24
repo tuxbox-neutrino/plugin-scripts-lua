@@ -543,13 +543,15 @@ function download_stream(_id)
 	local title = conv_utf8(movies[index].title);
 	local url = "https://pmd.netzkino-seite.netzkino.de/" .. encode_path(conv_utf8(movies[index].stream)) .. ".mp4";
 
+	local d_path = nil;
 	local cf = io.open(config_file, "r")
 	if cf then
 		for line in cf:lines() do
-			d_path = line:match("download_path=(.-);");
+			d_path = line:match("download_path=(.-);") or d_path;
 		end
 		cf:close();
-	else
+	end
+	if d_path == nil then
 		local nc = configfile.new();
 		nc:loadConfig(config_dir .. "/neutrino.conf");
 		d_path = nc:getString("network_nfs_recordingdir", "/media/sda1/movies/");
