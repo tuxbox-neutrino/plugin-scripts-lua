@@ -58,10 +58,11 @@ function init()
 		-- fixed English text: at this point no locale is available
 		info("Installation incomplete: the locale files below 'zdfhbbtv/locale/' are missing or broken.", "ZDF HbbTV")
 		aktivelist = nil
-		return
+		return false
 	end
 	-- last: needs json/fh/lastmid and, for error hints, a working info()
 	inittab()
+	return true
 end
 
 -- one file per language; a broken or missing translation falls back to
@@ -1218,7 +1219,13 @@ function main_menu(liste)
 end
 
 function main()
-	init()
+	-- a failed init() has already told the user what is wrong, and the locale
+	-- table a second message would speak through is empty: skip it, so that no
+	-- empty hint box follows the installation message
+	if not init() then
+		collectgarbage()
+		return
+	end
 	if aktivelist and aktivelist.elems then
 		main_menu(aktivelist)
 	else
